@@ -28,3 +28,18 @@ Authentication is handled by checking if the current session has an admin flag (
 **U (Update)** - From an article view (/blogpost?id=[ID]), the admin selects "Modify Post Content". This updates the state flag via a GET query parameter (?edit=1). The view switches to an edit mode, where the user is able to modify the title, summary and description of said article. After finalizing the modification and clicking "Commit Changes", an HTTP POST request targeting 'action=update' is issued. On success, they are redirected back to the live read view.
 
 **D (Delete)** - From the article view, user selects the "Delete article" button, which then triggers a Javascript '()confirm' warning prompt **(Nielson Heuristic 5 - Error Prevention)**. If approved, an HTTP Post query with the 'action=delete' flag gets triggered, removing the article instance from the dataset.
+
+## 5. Client-Side API Contract (Asynchronous Fetch Scripting)
+To handle decoupled asynchronous listing renders, the client-side `fetch()` operation relies on a clean, predictable JSON response format structure from the backend endpoint:
+
+### `GET /api/posts` Response Structure
+```json
+[
+  {
+    "id": 1,
+    "title": "Passing my ITDP this year",
+    "summary": "I really need to pass my ITDP this year.",
+    "author": "Radovan",
+    "created_at": "2026-06-04 22:15:00"
+  }
+]
