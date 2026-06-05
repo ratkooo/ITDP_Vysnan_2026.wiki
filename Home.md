@@ -15,7 +15,7 @@ _As the visitor, I want to be able to view and read the posts published on the p
 
 ### Admin workflow
 
-Authentication is handled by checking if the current session has an admin flag ($_SESSION['role'] === 'admin'). Admin is then notified of this through the "Administrative Rights" sidebar on the right side of the view. **(Nielson Heuristic 1 - Visibility of System Status)**
+Authentication is handled by checking if the current session has an admin flag ($_SESSION['role'] === 'admin'). Admin is then notified of this through the "Administrative Rights" sidebar on the right side of the view. **(Nielsen Heuristic 1 - Visibility of System Status)**
 
 * Admin navigates to Blog view (/blog) through the navigation bar or the designated Blog Post button on the home page
 * Admin can see a list of Blog posts, view entire articles or create new ones. User is also notified about accessing the view on an administrator account
@@ -29,7 +29,7 @@ Authentication is handled by checking if the current session has an admin flag (
 
 **U (Update)** - From an article view (/blogpost?id=[ID]), the admin selects "Modify Post Content". This updates the URL String with '?edit=1'. The view switches to an edit mode, where the user is able to modify the title, summary and description of said article. After finalizing the modification and clicking "Save Changes", an 'HTTP POST /api/blog/save' request with the hidden parameter ID is issued. The article with the ID then gets updated on the database. On success, they are redirected back to the live read view.
 
-**D (Delete)** - From the article view, user selects the "Delete article" button, which then triggers a Javascript '()confirm' warning prompt **(Nielson Heuristic 5 - Error Prevention)**. If approved, an 'HTTP POST /api/blog/delete' request gets sent, removing the article record from the dataset.
+**D (Delete)** - From the article view, user selects the "Delete article" button, which then triggers a Javascript '()confirm' warning prompt **(Nielsen Heuristic 5 - Error Prevention)**. If approved, an 'HTTP POST /api/blog/delete' request gets sent, removing the article record from the dataset.
 
 ### Blog wireflow diagram
 
