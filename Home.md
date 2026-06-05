@@ -27,7 +27,7 @@ Authentication is handled by checking if the current session has an admin flag (
 
 **R (Read)** - User with admin privileges views the articles the same as a non-admin user, with the added function to Update or Delete the publishing.
 
-**U (Update)** - From an article view (/blogpost?id=[ID]), the admin selects "Modify Post Content". This updates the URL String with '?edit=1'. The view switches to an edit mode, where the user is able to modify the title, summary and description of said article. After finalizing the modification and clicking "Commit Changes", an 'HTTP POST /api/blog/save' request with the hidden parameter ID is issued. The article with the ID then gets updated on the database. On success, they are redirected back to the live read view.
+**U (Update)** - From an article view (/blogpost?id=[ID]), the admin selects "Modify Post Content". This updates the URL String with '?edit=1'. The view switches to an edit mode, where the user is able to modify the title, summary and description of said article. After finalizing the modification and clicking "Save Changes", an 'HTTP POST /api/blog/save' request with the hidden parameter ID is issued. The article with the ID then gets updated on the database. On success, they are redirected back to the live read view.
 
 **D (Delete)** - From the article view, user selects the "Delete article" button, which then triggers a Javascript '()confirm' warning prompt **(Nielson Heuristic 5 - Error Prevention)**. If approved, an 'HTTP POST /api/blog/delete' request gets sent, removing the article record from the dataset.
 
