@@ -31,7 +31,7 @@ Authentication is handled by checking if the current session has an admin flag (
 
 **D (Delete)** - From the article view, user selects the "Delete article" button, which then triggers a Javascript '()confirm' warning prompt **(Nielson Heuristic 5 - Error Prevention)**. If approved, an 'HTTP POST /api/blog/delete' request gets sent, removing the article record from the dataset.
 
-## 5. Client-Side API Contract (Asynchronous Fetch Scripting)
+### Client-Side API Contracts (Asynchronous Fetch Scripting)
 
 **Fetch an index view blog records summary**
 
@@ -117,4 +117,8 @@ Server Response Payload:
   "success": true
 }
 ```
+### Blog wireflow diagram
+
+<img width="1076" height="578" alt="blog_wireflow" src="https://github.com/user-attachments/assets/7dc61a2d-8698-4b43-85e2-0ffba6fd1b72" />
+
 
