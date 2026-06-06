@@ -1,6 +1,6 @@
 # Feature Documentation
 
-## Blog and Publishing workflow
+## Blog and Publishing requirements
 
 _As the owner, I want a maintainable blog where I can manage a complete publishing workflow so that my posts remain relevant and consistent._
 
