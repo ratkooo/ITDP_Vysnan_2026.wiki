@@ -15,18 +15,18 @@ _As the visitor, I want to be able to monitor the academic progress of the owner
 Authentication is handled by checking if the current session has an admin flag ($_SESSION['role'] === 'admin'). Admin is then notified of this through the "Administrative Rights" message on the sidebar on the right side of the view. **(Nielsen Heuristic 1 - Visibility of System Status)**
 
 * Admin navigates to "Study dashboard" view (/dashboard) through the navigation bar or the designated "View Admin Dashboard" button on the home page
-* Admin can see a Study Course List and Active Accounts List. User can also see the amount of ECs they have out of 30 (Maximum for SAM)
+* Admin can see a Study Course List and Active Accounts List. User can also see the amount of ECs they have out of 30 (Maximum for SAM) 
 * Admin can add, edit or delete courses to the list (CRUD)
 
 ### CRUD Specification
 
-**C (Create)** - From the /dashboard view, user presses "Add new publication" button, opening a "New Blog Article" section and adding '?new=1' to the URL string query. From there, user can input the title, summary and description of the article. By using the "Publish article" button, user triggers an 'HTTP POST /api/blog/save' request. After data validation, blog dataset is updated and user is redirected back to the updated /blog view.
+**C (Create)** - From the /dashboard view, user presses "Add new module" button, opening an input section at the top of the Study dashboard. From there, user can input the course name, ECs, grade and status. By using the "Create" button, user triggers an 'HTTP POST /api/dashboard/save' request. After data validation, course dataset is updated and the course list is dynamically updated (no refresh required).
 
-**R (Read)** - User with admin privileges views the articles the same as a non-admin user, with the added function to Update or Delete the publishing.
+**R (Read)** - User with admin privileges views the dashboard from the '/dashboard' view. The courses are dynamically fetched using 'HTTP GET /api/student-courses' request.
 
-**U (Update)** - From an article view (/blogpost?id=[ID]), the admin selects "Modify Article". This updates the URL String with '?edit=1'. The view switches to an edit mode, where the user is able to modify the title, summary and description of said article. After finalizing the modification and clicking "Save Changes", an 'HTTP POST /api/blog/save' request with the hidden parameter ID is issued. The article with the ID then gets updated on the database. On success, they are redirected back to the live read view.
+**U (Update)** - By clicking the "Edit" button on any of the courses, the text fields change into input fields. User can then edit all of the properties. By clicking the "Save" button, an 'HTTP POST /api/dashboard/save' request gets sent. After data validation, course dataset is updated and the course list is dynamically updated (no refresh required).
 
-**D (Delete)** - From the article view, user selects the "Delete article" button, which then triggers a Javascript '()confirm' warning prompt **(Nielsen Heuristic 5 - Error Prevention)**. If approved, an 'HTTP POST /api/blog/delete' request gets sent, removing the article record from the dataset.
+**D (Delete)** - By clicking the "Delete" button next to the course the user wants to delete, A JavaScript '()confirm' function gets triggered **(Nielsen Heuristic 5 - Error Prevention)**. If approved, an 'HTTP POST /api/dashboard/delete' request gets sent, removing the course record from the dataset.
 
 ### Blog wireflow diagram
 
@@ -34,24 +34,28 @@ Authentication is handled by checking if the current session has an admin flag (
 
 ### Client-Side API Contracts (Asynchronous Fetch Scripting)
 
-**Fetch an index view blog records summary**
+**Fetch all courses**
 
-Endpoint: GET /api/blog/posts
+Endpoint: GET /api/student-courses
 
 Content-Type: application/json
 
-Sample Payload Structure:
+Authentication Gating: Requires an authenticated session containing an administrator validation role ($_SESSION['role'] === 'admin').
+
+Sample Response Payload Structure (Success):
 ```json
 [
   {
     "id": 1,
-    "title": "Passing my ITDP this year",
-    "summary": "I really need to pass my ITDP this year.",
-    "author": "Radovan",
-    "created_at": "2026-06-04 22:15:00"
+    "course_name": "German Intense Course A1.1",
+    "ec_points": 5,
+    "grade": "8.5",
+    "status": "Passed"
   }
 ]
 ```
+Sample Response Payload Structure (Failure):
+```json
 **Fetch a single blog record**
 
 Endpoint: GET /api/blog/post-detail?id=[ID]
