@@ -37,7 +37,7 @@ By clicking the "Edit Bio" button, an input section appears and URL string query
 
 <img width="1108" height="650" alt="biography__wireflow" src="https://github.com/user-attachments/assets/56dc9e34-8b34-4102-a37c-d7058368e205" />
 
-### Client-Side API Contracts (Asynchronous Fetch Scripting)
+### Client-Side API Contracts
 
 **Fetch all biography and skills data**
 
