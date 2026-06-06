@@ -1,6 +1,6 @@
-# Login Documentation
+# Account Documentation
 
-## Login requirements
+## Account requirements
 
 _As a visitor, I want to register a personal user account with validation checks so that my access credentials are securely stored in the system registry._
 
