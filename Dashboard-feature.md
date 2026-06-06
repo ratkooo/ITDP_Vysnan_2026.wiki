@@ -28,9 +28,9 @@ Authentication is handled by checking if the current session has an admin flag (
 
 **D (Delete)** - By clicking the "Delete" button next to the course the user wants to delete, A JavaScript '()confirm' function gets triggered **(Nielsen Heuristic 5 - Error Prevention)**. If approved, an 'HTTP POST /api/dashboard/delete' request gets sent, removing the course record from the dataset.
 
-### Blog wireflow diagram
+### Dashboard wireflow diagram
 
-<img width="1106" height="600" alt="blog_wireflow" src="https://github.com/user-attachments/assets/25635edf-3436-4f61-8c0d-32f5355a1e33" />
+<img width="1106" height="700" alt="dashboard_wireflow" src="https://github.com/user-attachments/assets/db1bef51-dfd8-4ef5-9740-6f29d7f10a6d" />
 
 ### Client-Side API Contracts (Asynchronous Fetch Scripting)
 
