@@ -32,7 +32,7 @@ Authentication is handled by checking if the current session has an admin flag (
 
 <img width="1106" height="700" alt="dashboard_wireflow" src="https://github.com/user-attachments/assets/db1bef51-dfd8-4ef5-9740-6f29d7f10a6d" />
 
-### Client-Side API Contracts (Asynchronous Fetch Scripting)
+### Client-Side API Contracts 
 
 **Fetch all courses**
 
