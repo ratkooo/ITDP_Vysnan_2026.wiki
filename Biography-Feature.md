@@ -48,98 +48,90 @@ Content-Type: application/json
 Sample Response Payload Structure (Success):
 ```json
 {
-  "bio": {
+  "biography": {
     "bio": "I am an ICT student, specializing in data science, back-end development and DevOps. I am currently a 3rd year bachelor student at HZ University of Applied Sciences. At the moment,dfdf I am doing my Study Abroad Minor at the Frankfurt University of Applied Sciences in Germany."
   },
   "skills": [
     {
-      "id": 12,
-      "skill_name": "PHP & PDO Data Access Layers",
-      "category": "Backend"
+      "id": 1,
+      "skill": "PHP",
     },
-    {
-      "id": 15,
-      "skill_name": "Docker & Multi-Container Orch",
-      "category": "DevOps"
-    }
   ]
 }
 ```
-Sample Response Payload Structure (Failure):
-```json
-{
-  "error": "Database progress tracking matrix unavailable."
-}
-```
-**Fetch Recent User Registrations Feed**
+**Update biography**
 
-Endpoint: GET /api/recent-registrations
+Endpoint: POST /api/admin/update-bio
 
-Content-Type: application/json
+Data Transport Method: FormData Object Payload
 
-Sample Response Payload Structure:
-```json
-[
-  {
-    "username": "admin",
-    "role": "admin",
-    "created_at": "2026-06-05 14:22:18"
-  },
-]
-```
-**Save/Update a course list record**
+Authorization: ($_SESSION['role'] === 'admin')
 
-Endpoint: POST /api/dashboard/save
+Expected Parameters:
 
-Data Transport Method: FormData Native Object Payload
+    bio (String, Required)
 
-Authentication Gating: ($_SESSION['role'] === 'admin')
-
-Expected Payload Parameters:
-
-    id (Integer, Optional — Mandatory for Row Update Mutations Only)
-
-    course_name (String, Required)
-
-    ec_points (Integer, Required)
-
-    grade (String, Required — Default value passing hyphen "-" if unfinished)
-
-    status (String, Required — Enforced structural limits: "In Progress", "Passed", or "Failed")
-
-Server Response Payload (Success):
+Server Response Payload:
 ```json
 {
   "success": true
 }
 ```
-Server Response Payload (Failure):
+**Create new skill pill**
 
-```json
-{
-  "success": false,
-  "error": "Invalid structural content parameters."
-}
-```
+Endpoint: POST /api/admin/skills/create
 
-**Deletion of a single course list record**
+Data Transport Method: FormData Object Payload
 
-Endpoint: POST /api/dashboard/delete
+Authorization: ($_SESSION['role'] === 'admin')
 
-Data Transport Method: FormData Native Object Payload
+Expected Parameters:
 
-Authentication Gating: ($_SESSION['role'] === 'admin')
-
-Expected Payload Parameters:
-
-    id (Integer, Required — Target primary relational record row key)
+    skill (String, Required)
 
 Server Response Payload (Success):
+```json
+{
+  "success": true,
+}
+```
+**Edit a skill pill**
+
+Endpoint: POST /api/admin/skills/update
+
+Data Transport Method: FormData Object Payload
+
+Authorization: ($_SESSION['role'] === 'admin')
+
+Expected Parameters:
+
+    id (Integer, Required — Target primary table row identifier)
+
+    skill (String, Required)
+
+Server Response Payload:
 ```json
 {
   "success": true
 }
 ```
+**Delete a skill pill**
 
+Endpoint: POST /api/admin/skills/delete
+
+Data Transport Method: FormData Object Payload
+
+Authorization: ($_SESSION['role'] === 'admin')
+
+Expected Parameters:
+
+    id (Integer, Required)
+
+Server Response Payload:
+```json
+{
+  "success": true
+}
+```
 
 
