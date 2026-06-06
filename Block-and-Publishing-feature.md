@@ -35,7 +35,7 @@ Authentication is handled by checking if the current session has an admin flag (
 
 <img width="1106" height="600" alt="blog_wireflow" src="https://github.com/user-attachments/assets/25635edf-3436-4f61-8c0d-32f5355a1e33" />
 
-### Client-Side API Contracts (Asynchronous Fetch Scripting)
+### Client-Side API Contracts
 
 **Fetch an index view blog records summary**
 
