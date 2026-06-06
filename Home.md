@@ -23,17 +23,17 @@ Authentication is handled by checking if the current session has an admin flag (
 
 ### CRUD Specification (Admin privileges required)
 
-**C (Create)** - From the /blog view, user presses "Add new publication" button, opening a "New Blog Article" section by adding '?new=1' to the URL string. From there, user can input the title, summary and description of the article. By using the "Publish article" button, user triggers an 'HTTP POST /api/blog/save' request. After data validation, blog dataset is updated and user is redirected back to the updated /blog view.
+**C (Create)** - From the /blog view, user presses "Add new publication" button, opening a "New Blog Article" section and adding '?new=1' to the URL string query. From there, user can input the title, summary and description of the article. By using the "Publish article" button, user triggers an 'HTTP POST /api/blog/save' request. After data validation, blog dataset is updated and user is redirected back to the updated /blog view.
 
 **R (Read)** - User with admin privileges views the articles the same as a non-admin user, with the added function to Update or Delete the publishing.
 
-**U (Update)** - From an article view (/blogpost?id=[ID]), the admin selects "Modify Post Content". This updates the URL String with '?edit=1'. The view switches to an edit mode, where the user is able to modify the title, summary and description of said article. After finalizing the modification and clicking "Save Changes", an 'HTTP POST /api/blog/save' request with the hidden parameter ID is issued. The article with the ID then gets updated on the database. On success, they are redirected back to the live read view.
+**U (Update)** - From an article view (/blogpost?id=[ID]), the admin selects "Modify Article". This updates the URL String with '?edit=1'. The view switches to an edit mode, where the user is able to modify the title, summary and description of said article. After finalizing the modification and clicking "Save Changes", an 'HTTP POST /api/blog/save' request with the hidden parameter ID is issued. The article with the ID then gets updated on the database. On success, they are redirected back to the live read view.
 
 **D (Delete)** - From the article view, user selects the "Delete article" button, which then triggers a Javascript '()confirm' warning prompt **(Nielsen Heuristic 5 - Error Prevention)**. If approved, an 'HTTP POST /api/blog/delete' request gets sent, removing the article record from the dataset.
 
 ### Blog wireflow diagram
 
-<img width="1076" height="578" alt="blog_wireflow" src="https://github.com/user-attachments/assets/7dc61a2d-8698-4b43-85e2-0ffba6fd1b72" />
+<img width="1106" height="600" alt="blog_wireflow" src="https://github.com/user-attachments/assets/25635edf-3436-4f61-8c0d-32f5355a1e33" />
 
 ### Client-Side API Contracts (Asynchronous Fetch Scripting)
 
