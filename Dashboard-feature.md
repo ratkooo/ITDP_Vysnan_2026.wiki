@@ -15,7 +15,7 @@ _As the visitor, I want to be able to monitor the academic progress of the owner
 Authentication is handled by checking if the current session has an admin flag ($_SESSION['role'] === 'admin'). Admin is then notified of this through the "Administrative Rights" message on the sidebar on the right side of the view. **(Nielsen Heuristic 1 - Visibility of System Status)**
 
 * Admin navigates to "Study dashboard" view (/dashboard) through the navigation bar or the designated "View Admin Dashboard" button on the home page
-* Admin can see a Study Course List and Active Accounts List. User can also see the amount of ECs they have out of 30 (Maximum for SAM) 
+* Admin can see a Study Course List and Active Accounts List (HTTP GET /api/recent-registrations) **(Nielsen Heuristic 1 - Visibility of System Status)**. User can also see the amount of ECs they have out of 30 (Maximum for SAM) 
 * Admin can add, edit or delete courses to the list (CRUD)
 
 ### CRUD Specification
@@ -40,7 +40,7 @@ Endpoint: GET /api/student-courses
 
 Content-Type: application/json
 
-Authentication Gating: Requires an authenticated session containing an administrator validation role ($_SESSION['role'] === 'admin').
+Authentication Gating: ($_SESSION['role'] === 'admin')
 
 Sample Response Payload Structure (Success):
 ```json
@@ -56,41 +56,49 @@ Sample Response Payload Structure (Success):
 ```
 Sample Response Payload Structure (Failure):
 ```json
-**Fetch a single blog record**
+{
+  "error": "Database progress tracking matrix unavailable."
+}
+```
+**Fetch Recent User Registrations Feed**
 
-Endpoint: GET /api/blog/post-detail?id=[ID]
+Endpoint: GET /api/recent-registrations
 
 Content-Type: application/json
 
-Sample Payload Structure:
+Authentication: ($_SESSION['role'] === 'admin')
+
+Sample Response Payload Structure:
 ```json
-{
-  "id": 1,
-  "title": "Passing my ITDP this year",
-  "summary": "I really need to pass my ITDP this year.",
-  "content": "This is the core body text describing the technical methods and personal strategies I plan to use to ensure my ITDP features clear documentation structures and passes validation criteria.",
-  "author": "Radovan",
-  "created_at": "2026-06-04 22:15:00"
-}
+[
+  {
+    "username": "admin",
+    "role": "admin",
+    "created_at": "2026-06-05 14:22:18"
+  },
+]
 ```
-**Save/Update a record**
+**Save/Update a course list record**
 
-Endpoint: POST /api/blog/save
+Endpoint: POST /api/dashboard/save
 
-Data Transport Method: FormData Object Payload
+Data Transport Method: FormData Native Object Payload
 
-Expected Parameters:
+Authentication Gating: ($_SESSION['role'] === 'admin')
 
-    id (Integer, Optional - Required for Update Operations Only)
+Expected Payload Parameters:
 
-    title (String, Required)
+    id (Integer, Optional — Mandatory for Row Update Mutations Only)
 
-    summary (String, Required)
+    course_name (String, Required)
 
-    content (String, Required)
+    ec_points (Integer, Required)
+
+    grade (String, Required — Default value passing hyphen "-" if unfinished)
+
+    status (String, Required — Enforced structural limits: "In Progress", "Passed", or "Failed")
 
 Server Response Payload (Success):
-
 ```json
 {
   "success": true
@@ -101,22 +109,23 @@ Server Response Payload (Failure):
 ```json
 {
   "success": false,
-  "error": "All data management form input metrics are mandatory."
+  "error": "Invalid structural content parameters."
 }
 ```
 
-**Deletion of a single record**
+**Deletion of a single course list record**
 
-Endpoint: POST /api/blog/delete
+Endpoint: POST /api/dashboard/delete
 
-Data Transport Method: FormData Object Payload
+Data Transport Method: FormData Native Object Payload
 
-Expected Parameters:
+Authentication Gating: ($_SESSION['role'] === 'admin')
 
-    id (Integer, Required)
+Expected Payload Parameters:
 
-Server Response Payload:
+    id (Integer, Required — Target primary relational record row key)
 
+Server Response Payload (Success):
 ```json
 {
   "success": true
