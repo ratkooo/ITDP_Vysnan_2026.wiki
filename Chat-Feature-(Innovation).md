@@ -47,60 +47,73 @@ Sample Response Payload Structure (Success):
 ```json
 [
   {
-    "id": 1,
-    "user_id": "2",
-    "sender_id": "2",
-    "sender_username": 0
+    "user_id": 14,
+    "username": "john_doe",
+    "thread_owner": "john_doe",
+    "message_count": 8,
+    "last_sender": "john_doe"
   },
   {
-    "thread_id": 104,
-    "title": "Architecture Code Revision Feedback",
-    "last_activity": "2026-06-06 21:05:00",
-    "unread_count": 3
+    "user_id": 19,
+    "username": "developer_beta",
+    "thread_owner": "developer_beta",
+    "message_count": 24,
+    "last_sender": "admin"
   }
 ]
 ```
 Sample Response Payload Structure (Failure):
 ```json
 {
-  "error": "Database progress tracking matrix unavailable."
+  "error": "Unauthorized access resource configuration."
 }
 ```
-**Fetch Recent User Registrations Feed**
+**Fetch thread message history**
 
-Endpoint: GET /api/recent-registrations
+Endpoint: GET /api/chat-messages
 
-Content-Type: application/json
+Content-Type Header: application/json
+
+Authentication: Logged in ($_SESSION['user_id'])
+
+Query Parameters:
+
+    user_id (Integer, Required)
 
 Sample Response Payload Structure:
 ```json
 [
   {
-    "username": "admin",
-    "role": "admin",
-    "created_at": "2026-06-05 14:22:18"
+    "id": 152,
+    "user_id": 14,
+    "sender_id": 14,
+    "sender_username": "john_doe",
+    "message_text": "Is the database cluster deployment fully complete?",
+    "created_at": "2026-06-06 21:01:10"
   },
+  {
+    "id": 153,
+    "user_id": 14,
+    "sender_id": 1,
+    "sender_username": "Admin",
+    "message_text": "Yes, standard emulation configurations have been enforced.",
+    "created_at": "2026-06-06 21:05:00"
+  }
 ]
 ```
-**Save/Update a course list record**
+**Send a message**
 
-Endpoint: POST /api/dashboard/save
+Endpoint: POST /api/chat-send
 
-Data Transport Method: FormData Native Object Payload
+Data Transport Method: application/x-www-form-urlencoded or a browser-compiled FormData Object
 
-Authentication Gating: ($_SESSION['role'] === 'admin')
+Authentication: Logged in ($_SESSION['user_id'])
 
-Expected Payload Parameters:
+Query Parameters:
 
-    id (Integer, Optional — Mandatory for Row Update Mutations Only)
+    user_id (Integer, Required)
 
-    course_name (String, Required)
-
-    ec_points (Integer, Required)
-
-    grade (String, Required — Default value passing hyphen "-" if unfinished)
-
-    status (String, Required — Enforced structural limits: "In Progress", "Passed", or "Failed")
+    message (String, Required)
 
 Server Response Payload (Success):
 ```json
@@ -113,28 +126,6 @@ Server Response Payload (Failure):
 ```json
 {
   "success": false,
-  "error": "Invalid structural content parameters."
+  "error": "Message body requirements constraint check failed. Cannot inject empty content."
 }
 ```
-
-**Deletion of a single course list record**
-
-Endpoint: POST /api/dashboard/delete
-
-Data Transport Method: FormData Native Object Payload
-
-Authentication Gating: ($_SESSION['role'] === 'admin')
-
-Expected Payload Parameters:
-
-    id (Integer, Required — Target primary relational record row key)
-
-Server Response Payload (Success):
-```json
-{
-  "success": true
-}
-```
-
-
-
