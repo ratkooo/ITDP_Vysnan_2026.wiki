@@ -8,7 +8,7 @@ _As the visitor, I want to be able to monitor the academic progress of the owner
 
 ### Visitor workflow
 
-* Visitor can see the "Academic Progress Dashboard" on the Home page.
+* Visitor can see the "Academic Progress Dashboard" on the Home page (HTTP GET /api/student-courses).
 
 ### Admin workflow
 
