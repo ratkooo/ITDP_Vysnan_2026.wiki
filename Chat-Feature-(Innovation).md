@@ -10,7 +10,9 @@ _As a user, I want to be able to send and receive messages with the owner._
 
 * A user navigates to the chat view (/chat) using the navigation bar.
 * The system creates the core visual shell by using index() function from chatController
-* On document compilation (DOMContentLoaded), a client-side layout daemon initiates a background request targeting the user's chat (GET /api/chat-messages?thread_id=[ID]).
+* On document compilation (DOMContentLoaded), a client-side layout daemon initiates a background request targeting the thread index route (HTTP GET /api/chat-threads).
+* Request gets rejected, because user doesn't have admin priviliges (!$_SESSION['role'] === 'admin')
+* A client-side layout daemon initiates a background request targeting the user's chat and displays it (HTTP GET /api/chat-messages?thread_id=[ID]).
 * A user is able to send a text message to the owner (HTTP POST /api/chat-send).
 * A user is able to receive messages from the owner and get notified about them **(Nielsen Heuristic 1 - Visibility of System Status)**.
 
@@ -20,10 +22,10 @@ Authentication is handled by checking if the current session has an admin flag (
 
 * Admin navigates to the chat view (/chat) using the navigation bar.
 * The system creates the core visual shell by using index() function from chatController
-* On document compilation (DOMContentLoaded), a client-side layout daemon initiates a background request targeting the thread index route (GET /api/chat-threads).
+* On document compilation (DOMContentLoaded), a client-side layout daemon initiates a background request targeting the thread index route (HTTP GET /api/chat-threads).
 * Admin can only see chats from users who sent them a message first.
 * Admin can select which user's chat he wants to open from a list of chats.
-* The interface triggers an asynchronous background fetch request targeting the selected user's chat route (GET /api/chat-messages?thread_id=[ID]).
+* The interface triggers an asynchronous background fetch request targeting the selected user's chat route (HTTP GET /api/chat-messages?thread_id=[ID]).
 * Admin can send messages to users through the chat window (HTTP POST /api/chat-send).
 * Admin gets notified about any new messages on the Chat navigation bar icon **(Nielsen Heuristic 1 - Visibility of System Status)**.
 
@@ -33,21 +35,28 @@ Authentication is handled by checking if the current session has an admin flag (
 
 ### Client-Side API Contracts (Asynchronous Fetch Scripting)
 
-**Fetch all courses**
+**Discover Active Conversation threads**
 
-Endpoint: GET /api/student-courses
+Endpoint: GET /api/chat-threads
 
-Content-Type: application/json
+Content-Type Header: application/json
+
+Authentication: ($_SESSION['role'] === 'admin')
 
 Sample Response Payload Structure (Success):
 ```json
 [
   {
     "id": 1,
-    "course_name": "German Intense Course A1.1",
-    "ec_points": 5,
-    "grade": "8.5",
-    "status": "Passed"
+    "user_id": "2",
+    "sender_id": "2",
+    "sender_username": 0
+  },
+  {
+    "thread_id": 104,
+    "title": "Architecture Code Revision Feedback",
+    "last_activity": "2026-06-06 21:05:00",
+    "unread_count": 3
   }
 ]
 ```
