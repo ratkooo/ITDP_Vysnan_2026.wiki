@@ -43,7 +43,7 @@ _As an authenticated user, I want to log out of the application so that my activ
 
 ### Login/Register wireflow diagram
 
-<img width="1100" height="800" alt="login_register_wireflow" src="https://github.com/user-attachments/assets/5302d9c4-5004-484e-8975-2774a37ae74d" />
+<img width="1100" height="650" alt="login_register_wireflow" src="https://github.com/user-attachments/assets/5302d9c4-5004-484e-8975-2774a37ae74d" />
 
 ### Client-Side API Contracts (Asynchronous Fetch Scripting)
 
