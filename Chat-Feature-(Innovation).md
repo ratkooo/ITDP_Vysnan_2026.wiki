@@ -33,7 +33,7 @@ Authentication is handled by checking if the current session has an admin flag (
 
 
 
-### Client-Side API Contracts (Asynchronous Fetch Scripting)
+### Client-Side API Contracts 
 
 **Discover Active Conversation threads**
 
