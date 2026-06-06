@@ -30,7 +30,7 @@ _As an authenticated user, I want to log out of the application so that my activ
 
 * A user clicks on the "Login" button in the navigation bar (/login).
 * A user is then redirected to the Login view, where they can input their account name and password.
-* A user can then click "Authenticate session" button, which logs them in and sends them to the Home view (/)
+* A user can then click "Authenticate session" button, which logs them in and sends them to the Home view (HTTP POST /login)
 * If the credentials are incorrect, input fields are reset and a user gets an error message "❌ Invalid account credentials."**(Heuristic 9: Help Users Recognize, Diagnose, and Recover from Errors)**
 
 ### Logout workflow
