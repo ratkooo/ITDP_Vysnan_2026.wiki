@@ -40,8 +40,6 @@ Endpoint: GET /api/student-courses
 
 Content-Type: application/json
 
-Authentication Gating: ($_SESSION['role'] === 'admin')
-
 Sample Response Payload Structure (Success):
 ```json
 [
@@ -65,8 +63,6 @@ Sample Response Payload Structure (Failure):
 Endpoint: GET /api/recent-registrations
 
 Content-Type: application/json
-
-Authentication: ($_SESSION['role'] === 'admin')
 
 Sample Response Payload Structure:
 ```json
