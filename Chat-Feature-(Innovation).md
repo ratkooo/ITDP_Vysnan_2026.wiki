@@ -31,6 +31,7 @@ Authentication is handled by checking if the current session has an admin flag (
 
 ### Chat wireflow diagram
 
+<img width="1100" height="800" alt="chat_wireflow" src="https://github.com/user-attachments/assets/98c53fd4-2105-4a5c-bc92-1b993a538c3b" />
 
 
 ### Client-Side API Contracts 
