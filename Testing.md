@@ -31,7 +31,7 @@ Integration tests connect real controller and repository classes together with m
 
 ## 3. Test Cases by User Story
 
-### US1 — Authentication (Register & Login)
+### Authentication (Register & Login)
 
 | Test Case | Type | Test Method | Expected Result |
 |-----------|------|-------------|-----------------|
@@ -45,7 +45,7 @@ Integration tests connect real controller and repository classes together with m
 | Valid credentials set session variables | Integration | `AuthControllerTest::testLoginActionEstablishesValidAuthenticatedSession` | `$_SESSION['user_id']`, `$_SESSION['username']`, `$_SESSION['role']` set correctly |
 | Wrong password leaves session empty | Integration | `AuthControllerTest::testLoginActionRejectsInvalidCredentials` | `user_id` not present in `$_SESSION` |
 
-### US2 — Biography Management
+### Biography Management
 
 | Test Case | Type | Test Method | Expected Result |
 |-----------|------|-------------|-----------------|
@@ -62,7 +62,7 @@ Integration tests connect real controller and repository classes together with m
 | Non-admin cannot delete skill | Integration | `BiographyControllerTest::testDeleteSkillRejectsNonAdminRole` | `{"success": false, "error": "Unauthorized"}` |
 | Admin can delete skill | Integration | `BiographyControllerTest::testDeleteSkillSucceedsForAdmin` | `{"success": true}` |
 
-### US3 & US4 — Chat (Messages)
+### Chat (Messages)
 
 | Test Case | Type | Test Method | Expected Result |
 |-----------|------|-------------|-----------------|
@@ -98,7 +98,7 @@ Integration tests connect real controller and repository classes together with m
 | `save` returns true on success | Integration | `MySQLMessageRepositoryTest::testSaveMessageReturnsTrueOnSuccess` | `true` |
 | `save` returns false on failure | Integration | `MySQLMessageRepositoryTest::testSaveMessageReturnsFalseOnFailure` | `false` |
 
-## 5. Test Environment Setup
+## 4. Test Environment Setup
 
 ### Prerequisites
 
@@ -131,7 +131,7 @@ The test suite is configured in `phpunit.xml`:
 - **Source for coverage**: `src/` directory (excluding `src/Views/`).
 - **Coverage target**: ≥ 45% of app-level code.
 
-## 6. Mocking Strategy
+## 5. Mocking Strategy
 
 To keep tests fast and self-contained, external dependencies are replaced:
 
@@ -147,5 +147,3 @@ To keep tests fast and self-contained, external dependencies are replaced:
 | Unit Tests | 9 (across 2 files) |
 | Integration Tests | 39 (across 5 files) |
 | **Total** | **48** |
-
-The combination of unit tests on the model layer and integration tests on the controller and repository layers ensures that core business logic, data validation, access control, and database interactions are all verified automatically.
