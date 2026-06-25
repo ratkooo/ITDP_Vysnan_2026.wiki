@@ -54,9 +54,9 @@ Two layers of authorization enforcement are in place:
 | Manage dashboard courses | NO | NO | YES |
 | View recent registrations | NO | NO | YES |
 
-## 4. OWASP Top Ten Mitigations
+## 3. OWASP Top Ten Mitigations
 
-### 4.1 A01:2025 — Broken Access Control
+### 3.1 A01:2025 — Broken Access Control
 
 **Risk:** Users are able to act outside their intended permissions — for example, accessing other users' data, calling admin endpoints without authorization, or bypassing access checks by modifying request parameters.
 
@@ -74,7 +74,7 @@ $_SESSION['role'] === 'admin'  →  return threads
 $_SESSION['role'] !== 'admin'  →  return {"error": "Unauthorized access resource configuration."}
 ```
 
-### 4.2 A05:2025 — Injection
+### 3.2 A05:2025 — Injection
 
 **Risk:** Attacker-controlled input is passed directly into a SQL query, allowing the attacker to read, modify, or delete arbitrary database records (SQL injection).
 
@@ -98,7 +98,7 @@ This pattern is applied consistently across every read and write operation in bo
 
 Additionally, output rendered in HTML contexts uses `htmlspecialchars()` to prevent stored or reflected XSS from injected content.
 
-### 4.3 A07:2025 — Authentication Failures
+### 3.3 A07:2025 — Authentication Failures
 
 **Risk:** Weak credential storage, missing session controls, or inadequate logout handling allows attackers to compromise user accounts or hijack active sessions.
 
@@ -118,7 +118,7 @@ The following controls were implemented specifically to address OWASP A07:
 
 **Generic login error messages** — A failed login always returns the same message regardless of whether the username or password was incorrect. This prevents an attacker from enumerating valid usernames by observing different error responses.
 
-## 5. Security Design Summary
+## 4. Security Design Summary
 
 | OWASP Risk | Mitigation | Where Implemented |
 |------------|-----------|-------------------|
