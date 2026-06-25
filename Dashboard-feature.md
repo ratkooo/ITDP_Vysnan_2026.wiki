@@ -8,25 +8,25 @@ _As the visitor, I want to be able to monitor the academic progress of the owner
 
 ### Visitor workflow
 
-* Visitor can see the "Academic Progress Dashboard" on the Home page (HTTP GET /api/student-courses).
+* Visitor can see the "Academic Progress Dashboard" on the Home page `(HTTP GET /api/student-courses)`.
 
 ### Admin workflow
 
-Authentication is handled by checking if the current session has an admin flag ($_SESSION['role'] === 'admin'). Admin is then notified of this through the "Administrative Rights" message on the sidebar on the right side of the view. **(Nielsen Heuristic 1 - Visibility of System Status)**
+Authentication is handled by checking if the current session has an admin flag `($_SESSION['role'] === 'admin')`. Admin is then notified of this through the "Administrative Rights" message on the sidebar on the right side of the view. **(Nielsen Heuristic 1 - Visibility of System Status)**
 
-* Admin navigates to "Study dashboard" view (/dashboard) through the navigation bar or the designated "View Admin Dashboard" button on the home page
-* Admin can see a Study Course List and Active Accounts List (HTTP GET /api/recent-registrations) **(Nielsen Heuristic 1 - Visibility of System Status)**. User can also see the amount of ECs they have out of 30 (Maximum for SAM) 
+* Admin navigates to "Study dashboard" view `(/dashboard)` through the navigation bar or the designated "View Admin Dashboard" button on the home page
+* Admin can see a Study Course List and Active Accounts List `(HTTP GET /api/recent-registrations)` **(Nielsen Heuristic 1 - Visibility of System Status)**. User can also see the amount of ECs they have out of 30 (Maximum for SAM) 
 * Admin can add, edit or delete courses to the list (CRUD)
 
 ### CRUD Specification
 
-**C (Create)** - From the /dashboard view, user presses "Add new module" button, opening an input section at the top of the Study dashboard. From there, user can input the course name, ECs, grade and status. By using the "Create" button, user triggers an 'HTTP POST /api/dashboard/save' request. After data validation, course dataset is updated and the course list is dynamically updated (no refresh required).
+**C (Create)** - From the /dashboard view, user presses "Add new module" button, opening an input section at the top of the Study dashboard. From there, user can input the course name, ECs, grade and status. By using the "Create" button, user triggers an `HTTP POST /api/dashboard/save` request. After data validation, course dataset is updated and the course list is dynamically updated (no refresh required).
 
-**R (Read)** - User with admin privileges views the dashboard from the '/dashboard' view. The courses are dynamically fetched using 'HTTP GET /api/student-courses' request.
+**R (Read)** - User with admin privileges views the dashboard from the '/dashboard' view. The courses are dynamically fetched using `HTTP GET /api/student-courses` request.
 
-**U (Update)** - By clicking the "Edit" button on any of the courses, the text fields change into input fields. User can then edit all of the properties. By clicking the "Save" button, an 'HTTP POST /api/dashboard/save' request gets sent. After data validation, course dataset is updated and the course list is dynamically updated (no refresh required).
+**U (Update)** - By clicking the "Edit" button on any of the courses, the text fields change into input fields. User can then edit all of the properties. By clicking the "Save" button, an `HTTP POST /api/dashboard/save` request gets sent. After data validation, course dataset is updated and the course list is dynamically updated (no refresh required).
 
-**D (Delete)** - By clicking the "Delete" button next to the course the user wants to delete, A JavaScript '()confirm' function gets triggered **(Nielsen Heuristic 5 - Error Prevention)**. If approved, an 'HTTP POST /api/dashboard/delete' request gets sent, removing the course record from the dataset.
+**D (Delete)** - By clicking the "Delete" button next to the course the user wants to delete, A JavaScript `()confirm` function gets triggered **(Nielsen Heuristic 5 - Error Prevention)**. If approved, an `HTTP POST /api/dashboard/delete` request gets sent, removing the course record from the dataset.
 
 ### Dashboard wireflow diagram
 
@@ -36,7 +36,7 @@ Authentication is handled by checking if the current session has an admin flag (
 
 **Fetch all courses**
 
-Endpoint: GET /api/student-courses
+Endpoint: `GET /api/student-courses`
 
 Content-Type: application/json
 
@@ -60,7 +60,7 @@ Sample Response Payload Structure (Failure):
 ```
 **Fetch Recent User Registrations Feed**
 
-Endpoint: GET /api/recent-registrations
+Endpoint: `GET /api/recent-registrations`
 
 Content-Type: application/json
 
@@ -76,11 +76,11 @@ Sample Response Payload Structure:
 ```
 **Save/Update a course list record**
 
-Endpoint: POST /api/dashboard/save
+Endpoint: `POST /api/dashboard/save`
 
 Data Transport Method: FormData Native Object Payload
 
-Authentication Gating: ($_SESSION['role'] === 'admin')
+Authentication Gating: `($_SESSION['role'] === 'admin')`
 
 Expected Payload Parameters:
 
@@ -111,11 +111,11 @@ Server Response Payload (Failure):
 
 **Deletion of a single course list record**
 
-Endpoint: POST /api/dashboard/delete
+Endpoint: `POST /api/dashboard/delete`
 
 Data Transport Method: FormData Native Object Payload
 
-Authentication Gating: ($_SESSION['role'] === 'admin')
+Authentication Gating:`($_SESSION['role'] === 'admin')`
 
 Expected Payload Parameters:
 
