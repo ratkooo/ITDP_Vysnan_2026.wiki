@@ -14,13 +14,13 @@ _As an authenticated user, I want to log out of the application so that my activ
 
 ### Registration workflow
 
-* A user clicks on the "Register" button in the navigation bar (/register).
+* A user clicks on the "Register" button in the navigation bar `(/register)`.
 * A user then input their name, email, password and commit password. If the input fields don't match the specified format, user is updated in real-time about the input requirements. **(Heuristic 5: Error Prevention)**
-* A user then clicks "Register Account"button and the input information gets sent to the server (HTTP POST /register).
-* The system executes server-side validation filters. If any condition fails, a structured error state is saved to the session ($_SESSION['error']), and the user is redirected back with explicit contextual notifications.
+* A user then clicks "Register Account"button and the input information gets sent to the server `(HTTP POST /register)`.
+* The system executes server-side validation filters. If any condition fails, a structured error state is saved to the session `($_SESSION['error'])`, and the user is redirected back with explicit contextual notifications.
 
      * Username Condition: Must be >= 5 characters in length.
-     * Email Condition: Enforces RFC compliance via FILTER_VALIDATE_EMAIL.
+     * Email Condition: Enforces RFC compliance via `FILTER_VALIDATE_EMAIL`.
      * Password Condition: Must be >= 8 characters and exactly match the confirmation field.
 
 * The application triggers a lookup to prevent record duplication. If the username or email already exists in the users table, an error is returned.
@@ -28,18 +28,18 @@ _As an authenticated user, I want to log out of the application so that my activ
 
 ### Login workflow
 
-* A user clicks on the "Login" button in the navigation bar (/login).
+* A user clicks on the "Login" button in the navigation bar `(/login)`.
 * A user is then redirected to the Login view, where they can input their account name and password.
-* A user can then click "Authenticate session" button, which logs them in and sends them to the Home view (HTTP POST /login)
+* A user can then click "Authenticate session" button, which logs them in and sends them to the Home view `(HTTP POST /login)`
 * If the credentials are incorrect, input fields are reset and a user gets an error message "❌ Invalid account credentials."**(Heuristic 9: Help Users Recognize, Diagnose, and Recover from Errors)**
 
 ### Logout workflow
 
-* An authenticated user clicks on the "Logout" button in the navigation bar (/logout).
-* The server then executes '$_SESSION = []', which completely wipes any session information of said user from its memory
-* Server then invalidates client side browser cookies using 'setcookie(session_name(), '', time() - 42000', which sets the cookie expiration date back in the past, forcing the browser to delete them.
-* Server also executes 'session_destroy()', which deletes any server files related to said user's session ID.
-* User is then redirected to the Home view (/)
+* An authenticated user clicks on the "Logout" button in the navigation bar `(/logout)`.
+* The server then executes `$_SESSION = []`, which completely wipes any session information of said user from its memory
+* Server then invalidates client side browser cookies using `setcookie(session_name(), '', time() - 42000`, which sets the cookie expiration date back in the past, forcing the browser to delete them.
+* Server also executes `session_destroy()`, which deletes any server files related to said user's session ID.
+* User is then redirected to the Home view `(/)`
 
 ### Login/Register wireflow diagram
 
@@ -49,7 +49,7 @@ _As an authenticated user, I want to log out of the application so that my activ
 
 **Account registration**
 
-Endpoint: POST /register
+Endpoint: `POST /register`
 
 Data Transport Method: application/x-www-form-urlencoded
 
@@ -89,7 +89,7 @@ On Duplicate Entity Match (Username or email already exists):
 
 **User login**
 
-Endpoint: POST /login
+Endpoint: `POST /login`
 
 Data Transport Method: application/x-www-form-urlencoded
 
