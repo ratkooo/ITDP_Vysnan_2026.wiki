@@ -10,7 +10,7 @@ The test suite is divided into two layers:
 
 ### 2.1 Unit Tests (`tests/unit/`)
 
-Unit tests verify individual classes in complete isolation — no database, no HTTP context, no session state. Dependencies are either absent or replaced with simple stubs.
+Unit tests verify individual classes in complete isolation (no database, HTTP context, or session state). Dependencies are either absent or replaced with simple stubs.
 
 | Test File | Class Under Test | What is Verified |
 |-----------|-----------------|------------------|
