@@ -2,11 +2,11 @@
 
 ## 1. Introduction
 
-This document describes the test plan for the ITDP Showcase Application. It covers the testing strategy, the mapping of automated tests to user stories, and instructions for running the test suite. Automated testing is implemented using **PHPUnit 10**, with a target of at least **45% code coverage** of app-level code, as required by the ITDP 2026 specification (Section 3.4).
+This document describes the test plan for the ITDP Showcase Portfolio. It covers the testing strategy, the mapping of automated tests to user stories, and instructions for running the test suite. Automated testing is implemented using **PHPUnit 10**, with a target of at least **45% code coverage** of app-level code, as required by the ITDP 2026 specification (Section 3.4).
 
 ## 2. Testing Strategy
 
-The test suite is divided into two layers:
+The tests are divided into two parts:
 
 ### 2.1 Unit Tests (`tests/unit/`)
 
@@ -14,12 +14,12 @@ Unit tests verify individual classes in complete isolation (no database, HTTP co
 
 | Test File | Class Under Test | What is Verified |
 |-----------|-----------------|------------------|
-| `UserTest.php` | `App\Models\User` | Correct property assignment via readonly constructor; registration validation rules (username length, RFC email format, password length, password confirmation match) via data provider. |
+| `UserTest.php` | `App\Models\User` | Correct property assignment via read-only constructor; registration validation rules (username length, email format, password length, password confirmation match) via data provider. |
 | `MessageTest.php` | `App\Models\Message` | Full property assignment on construction; nullable `id` and `createdAt` fields accept `null`; mutable properties can be updated after construction. |
 
 ### 2.2 Integration Tests (`tests/integration/`)
 
-Integration tests wire real controller and repository classes together with mocked PDO/interfaces, verifying that the application layers collaborate correctly. Session state (`$_SESSION`) and GET parameters (`$_GET`) are set up per-test and reset in `setUp()`.
+Integration tests connect real controller and repository classes together with mocked PDO/interfaces, verifying that the application layers work together correctly. Session state (`$_SESSION`) and GET parameters (`$_GET`) are set up per-test and reset in `setUp()`.
 
 | Test File | Class Under Test | What is Verified |
 |-----------|-----------------|------------------|
@@ -98,17 +98,15 @@ Integration tests wire real controller and repository classes together with mock
 | `save` returns true on success | Integration | `MySQLMessageRepositoryTest::testSaveMessageReturnsTrueOnSuccess` | `true` |
 | `save` returns false on failure | Integration | `MySQLMessageRepositoryTest::testSaveMessageReturnsFalseOnFailure` | `false` |
 
----
-
 ## 5. Test Environment Setup
 
 ### Prerequisites
 
-- PHP 8.2+
-- Composer dependencies installed
+- Configured Docker environment 
+- Xdebug (code coverage)
 
 ```bash
-composer install
+docker compose up -d
 ```
 
 ### Running the Tests
@@ -116,25 +114,13 @@ composer install
 Run the full test suite:
 
 ```bash
-php vendor/bin/phpunit
+docker compose exec webserver ./vendor/bin/phpunit tests
 ```
 
-Run with code coverage (requires Xdebug or PCOV):
+Run with code coverage (requires Xdebug):
 
 ```bash
-php vendor/bin/phpunit --coverage-text
-```
-
-Run only unit tests:
-
-```bash
-php vendor/bin/phpunit --testsuite "ITDP Test Suite" --filter "Tests\\Unit"
-```
-
-Run only integration tests:
-
-```bash
-php vendor/bin/phpunit --testsuite "ITDP Test Suite" --filter "Tests\\Integration"
+docker compose exec webserver ./vendor/bin/phpunit tests --coverage-te
 ```
 
 ### PHPUnit Configuration
@@ -145,8 +131,6 @@ The test suite is configured in `phpunit.xml`:
 - **Source for coverage**: `src/` directory (excluding `src/views/`).
 - **Coverage target**: ≥ 45% of app-level code.
 
----
-
 ## 6. Mocking Strategy
 
 To keep tests fast and self-contained, external dependencies are replaced:
@@ -156,9 +140,7 @@ To keep tests fast and self-contained, external dependencies are replaced:
 - **HTTP side effects**: Controller methods that call `header()` or `exit` are wrapped in `ob_start()`/`ob_end_clean()` output buffers, and the `PHPUNIT_RUNNING` constant suppresses redirect exits.
 - **Session state**: `$_SESSION`, `$_GET` are reset in each test's `setUp()` to ensure full test isolation.
 
----
-
-## 7. Test Summary
+## 6. Test Summary
 
 | Category | Count |
 |----------|-------|
