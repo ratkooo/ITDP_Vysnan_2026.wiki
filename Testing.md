@@ -4,26 +4,11 @@
 
 This document describes the test plan for the ITDP Showcase Application. It covers the testing strategy, the mapping of automated tests to user stories, and instructions for running the test suite. Automated testing is implemented using **PHPUnit 10**, with a target of at least **45% code coverage** of app-level code, as required by the ITDP 2026 specification (Section 3.4).
 
----
-
-## 2. User Stories and Test Scope
-
-The following functional user stories drive the test plan:
-
-| ID  | User Story |
-|-----|------------|
-| US1 | As the owner, I want to register and log in so that I can access protected features. |
-| US2 | As the owner, I want to manage the professional biographical information so that visitors can easily find more information about me. |
-| US3 | As the owner, I want to send and receive messages with visitors via the chat system. |
-| US4 | As a visitor, I want to see my messages and communicate with the owner. |
-
----
-
-## 3. Testing Strategy
+## 2. Testing Strategy
 
 The test suite is divided into two layers:
 
-### 3.1 Unit Tests (`tests/unit/`)
+### 2.1 Unit Tests (`tests/unit/`)
 
 Unit tests verify individual classes in complete isolation — no database, no HTTP context, no session state. Dependencies are either absent or replaced with simple stubs.
 
@@ -32,7 +17,7 @@ Unit tests verify individual classes in complete isolation — no database, no H
 | `UserTest.php` | `App\Models\User` | Correct property assignment via readonly constructor; registration validation rules (username length, RFC email format, password length, password confirmation match) via data provider. |
 | `MessageTest.php` | `App\Models\Message` | Full property assignment on construction; nullable `id` and `createdAt` fields accept `null`; mutable properties can be updated after construction. |
 
-### 3.2 Integration Tests (`tests/integration/`)
+### 2.2 Integration Tests (`tests/integration/`)
 
 Integration tests wire real controller and repository classes together with mocked PDO/interfaces, verifying that the application layers collaborate correctly. Session state (`$_SESSION`) and GET parameters (`$_GET`) are set up per-test and reset in `setUp()`.
 
@@ -44,9 +29,7 @@ Integration tests wire real controller and repository classes together with mock
 | `MySQLUserRepositoryTest.php` | `App\Repositories\MySQLUserRepository` | `findByUsername()` returns populated `User` object on match, `null` on no match, and maps `admin` role correctly. `findByEmail()` returns `User` on match, `null` on no match. `insert()` returns `true` on successful execute, `false` on failure. |
 | `MySQLMessageRepositoryTest.php` | `App\Repositories\MySQLMessageRepository` | `getActiveThreads()` returns thread array, empty array on false query, empty array when no rows exist. `getMessagesByUserId()` returns message array and empty array when none exist. `save()` returns `true` on success, `false` on failure. |
 
----
-
-## 4. Test Cases by User Story
+## 3. Test Cases by User Story
 
 ### US1 — Authentication (Register & Login)
 
