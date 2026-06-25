@@ -61,6 +61,8 @@ Endpoint: `GET /api/blog/post-detail?id=[ID]`
 
 Content-Type: application/json
 
+Authorization: `($_SESSION['role'] === 'admin')`
+
 Sample Payload Structure:
 ```json
 {
@@ -77,6 +79,8 @@ Sample Payload Structure:
 Endpoint: `POST /api/blog/save`
 
 Data Transport Method: FormData Object Payload
+
+Authorization: `($_SESSION['role'] === 'admin')`
 
 Expected Parameters:
 
@@ -109,6 +113,8 @@ Server Response Payload (Failure):
 Endpoint: `POST /api/blog/delete`
 
 Data Transport Method: FormData Object Payload
+
+Authorization: `($_SESSION['role'] === 'admin')`
 
 Expected Parameters:
 
