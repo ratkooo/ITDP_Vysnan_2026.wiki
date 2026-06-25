@@ -1,22 +1,12 @@
 # Security Documentation
 
-## 1. Introduction
-
-This document describes the security design and implementation for the ITDP Showcase Application. It covers authentication, authorisation, and mitigation of three OWASP Top Ten 2025 risks: **A01 Broken Access Control**, **A05 Injection**, and **A07 Authentication Failures**, as required by the ITDP 2026 specification (Section 3.3).
-
----
-
-## 2. Authentication
-
-### User Story
-
-*As the owner (Admin) or user, I want to securely authenticate using my credentials so that I can establish an active session and unlock role-gated application privileges.*
+## 1. Authentication
 
 ### Design
 
-Authentication is handled entirely by `AuthController` and `MySQLUserRepository`. The following security properties were designed into the authentication flow:
+Authentication is handled by `AuthController` and `MySQLUserRepository`. The following security precautions were taken to protect authentication:
 
-- **Passwords are never stored in plaintext.** On registration, the password is hashed using `password_hash($password, PASSWORD_BCRYPT)` before being written to the database. BCrypt is used specifically because it is adaptive (cost factor can be increased over time) and resistant to brute-force and rainbow table attacks.
+- **Passwords are never stored in plaintext.** On registration, the password is hashed using `password_hash($password, PASSWORD_BCRYPT)` before being written to the database. 
 - **Password verification uses constant-time comparison.** On login, `password_verify($password, $user->passwordHash)` is used. This prevents timing side-channel attacks that could reveal whether a username exists.
 - **Session tokens are regenerated on login.** After successful credential verification, `session_regenerate_id(true)` is called before writing any session variables. This destroys the old session ID and issues a new one, preventing session fixation attacks.
 - **Session cookies are configured securely.** The session is started with `cookie_httponly: true` (prevents JavaScript access to the session cookie, mitigating XSS-based session theft) and `use_strict_mode: true` (rejects uninitialized session IDs, preventing session adoption attacks).
@@ -39,38 +29,30 @@ Logout is a three-step process to ensure complete session invalidation:
 2. `setcookie(session_name(), '', time() - 42000, ...)` — forces the browser to delete the session cookie by setting its expiry in the past
 3. `session_destroy()` — deletes the server-side session file entirely
 
----
-
-## 3. Authorisation
-
-### User Story
-
-*As the owner, I want certain parts of the application restricted to admin-only access, so that regular users and visitors cannot modify content or access sensitive data.*
+## 2. Authorization
 
 ### Design
 
-Authorisation is role-based. Every user in the system has a `role` field (either `'user'` or `'admin'`), which is stored in the database and written to the session on login as `$_SESSION['role']`.
+Authorization is role-based. Every user in the system has a `role` field (either `'user'` or `'admin'`), which is stored in the database and written to the session on login as `$_SESSION['role']`.
 
-Two layers of authorisation enforcement are in place:
+Two layers of authorization enforcement are in place:
 
-**Route-level gating** via `AuthController::requireRole(string $targetRole)` — this static method is called at the top of any admin-only page. It checks that both `$_SESSION['user_id']` and `$_SESSION['role']` are set and match the required role. If not, it immediately returns HTTP 403 Forbidden and halts execution. The role value in the error output is escaped with `htmlspecialchars()` to prevent reflected XSS.
+**Route-level gating** via `AuthController::requireRole(string $targetRole)` — this static method is called at the top of any admin-only page. It checks that both `$_SESSION['user_id']` and `$_SESSION['role']` are set and match the required role. If not, it immediately returns HTTP 403 Forbidden and halts execution. 
 
-**Endpoint-level gating** on all API JSON endpoints — each admin API action (bio update, skill CRUD, chat thread listing, dashboard management) checks `$_SESSION['role'] === 'admin'` before performing any database operation. Unauthorized requests receive a `{"success": false, "error": "Unauthorized"}` JSON response.
+**Endpoint-level gating** on all API JSON endpoints — each admin API action (bio update, skill CRUD,..) checks `$_SESSION['role'] === 'admin'` before performing any database operation. Unauthorized requests receive a `{"success": false, "error": "Unauthorized"}` JSON response.
 
 ### Role Matrix
 
 | Resource | Visitor (unauthenticated) | User (authenticated) | Admin |
 |----------|--------------------------|----------------------|-------|
-| View home / bio / blog | ✅ | ✅ | ✅ |
-| Send chat message | ❌ | ✅ | ✅ |
-| View own chat messages | ❌ | ✅ | ✅ |
-| View all chat threads | ❌ | ❌ | ✅ |
-| Edit bio / skills | ❌ | ❌ | ✅ |
-| Create / edit / delete blog posts | ❌ | ❌ | ✅ |
-| Manage dashboard courses | ❌ | ❌ | ✅ |
-| View recent registrations | ❌ | ❌ | ✅ |
-
----
+| View home / bio / blog | YES | YES | YES |
+| Send chat message | NO | YES | YES |
+| View own chat messages | NO | YES | YES |
+| View all chat threads | NO | NO | YES |
+| Edit bio / skills | NO | NO | YES |
+| Create / edit / delete blog posts | NO | NO | YES |
+| Manage dashboard courses | NO | NO | YES |
+| View recent registrations | NO | NO | YES |
 
 ## 4. OWASP Top Ten Mitigations
 
@@ -92,15 +74,13 @@ $_SESSION['role'] === 'admin'  →  return threads
 $_SESSION['role'] !== 'admin'  →  return {"error": "Unauthorized access resource configuration."}
 ```
 
----
-
 ### 4.2 A05:2025 — Injection
 
 **Risk:** Attacker-controlled input is passed directly into a SQL query, allowing the attacker to read, modify, or delete arbitrary database records (SQL injection).
 
 **Mitigation Design:**
 
-All database queries in the application use **PDO prepared statements with parameterized queries**. User input is never concatenated directly into a SQL string. PDO's parameterization ensures that user-supplied values are always treated as data, not as SQL syntax, regardless of what characters they contain.
+All database queries in the application use **PDO prepared statements with parameterized queries**. User input is never concatenated directly into a SQL string.
 
 `MySQLUserRepository` uses named parameters:
 ```sql
@@ -117,8 +97,6 @@ INSERT INTO messages (user_id, sender_id, sender_username, message_text) VALUES 
 This pattern is applied consistently across every read and write operation in both repositories. There are no raw query string concatenations with user input anywhere in the codebase.
 
 Additionally, output rendered in HTML contexts uses `htmlspecialchars()` to prevent stored or reflected XSS from injected content.
-
----
 
 ### 4.3 A07:2025 — Authentication Failures
 
@@ -139,8 +117,6 @@ The following controls were implemented specifically to address OWASP A07:
 **Complete logout** — Logout destroys the session at all three levels: server memory (`$_SESSION = []`), client cookie (expired via `setcookie`), and server disk (`session_destroy()`). Partial logout implementations that only call `session_destroy()` leave the session ID in the browser, allowing it to be reused.
 
 **Generic login error messages** — A failed login always returns the same message regardless of whether the username or password was incorrect. This prevents an attacker from enumerating valid usernames by observing different error responses.
-
----
 
 ## 5. Security Design Summary
 
