@@ -13,25 +13,25 @@ _As a visitor, I want to be able to see owner's biographical information._
 
 ### Admin workflow
 
-Authentication is handled by checking if the current session has an admin flag ($_SESSION['role'] === 'admin'). Admin is then notified of this through the "Administrative Rights" message on the sidebar on the right side of the view. **(Nielsen Heuristic 1 - Visibility of System Status)**
+Authentication is handled by checking if the current session has an admin flag `($_SESSION['role'] === 'admin')`. Admin is then notified of this through the "Administrative Rights" message on the sidebar on the right side of the view. **(Nielsen Heuristic 1 - Visibility of System Status)**
 
-* Admin can see "About Me" and "My Skills" sections (HTTP GET /api/biography-data). 
-* Admin can edit the content of "About Me" section directly in the Home view (/?edit_bio=1 + HTTP POST /api/admin/update-bio).
+* Admin can see "About Me" and "My Skills" sections `(HTTP GET /api/biography-data)`. 
+* Admin can edit the content of "About Me" section directly in the Home view `(/?edit_bio=1 + HTTP POST /api/admin/update-bio)`.
 * Admin can add, edit or delete the "My Skills" pills (CRUD).
 
 ### Bio edit specification
 
-By clicking the "Edit Bio" button, an input section appears and URL string query gets updated with '/?edit_bio=1'. User can then edit the current bio or write a new one altogether. By clicking "Save Changes" button, an 'HTTP POST /api/admin/update-bio' gets sent to the database, where after data validation, the bio table gets updated and the user is redirected back to the default Home view with the updated bio.
+By clicking the "Edit Bio" button, an input section appears and URL string query gets updated with `/?edit_bio=1`. User can then edit the current bio or write a new one altogether. By clicking "Save Changes" button, an `HTTP POST /api/admin/update-bio` gets sent to the database, where after data validation, the bio table gets updated and the user is redirected back to the default Home view with the updated bio.
 
 ### CRUD Specification (Skills)
 
-**C (Create)** - From the Home view, user presses "+ Add New Skill" button. URL string query gets updated with '/?add_skill=1' and an input field then appears, where user can input the name of the skill. After clicking "Add" button, an 'HTTP POST /api/admin/skills/create' request gets sent to the database. After data validation, user is returned back to the default Home view with the updated Skills List.
+**C (Create)** - From the Home view, user presses "+ Add New Skill" button. URL string query gets updated with `/?add_skill=1` and an input field then appears, where user can input the name of the skill. After clicking "Add" button, an `HTTP POST /api/admin/skills/create` request gets sent to the database. After data validation, user is returned back to the default Home view with the updated Skills List.
 
-**R (Read)** - By landing on the home page, an 'HTTP GET /api/biography-data' request gets sent, populating the sections with data.
+**R (Read)** - By landing on the home page, an `HTTP GET /api/biography-data` request gets sent, populating the sections with data.
 
-**U (Update)** - By clicking the "✏️" button on any of the skills, URL string query gets updated (?edit_skill=1&skill_id=[ID]&current_name=[NAME]) and an input field appears at the top of the section. User can then edit the skill pill. By clicking the "Update" button, an 'HTTP POST /api/admin/skills/update' request gets sent. After data validation, bio dataset is updated and the skills list is updated and user is redirected back to the default Home View.
+**U (Update)** - By clicking the "✏️" button on any of the skills, URL string query gets updated `(?edit_skill=1&skill_id=[ID]&current_name=[NAME])` and an input field appears at the top of the section. User can then edit the skill pill. By clicking the "Update" button, an `HTTP POST /api/admin/skills/update` request gets sent. After data validation, bio dataset is updated and the skills list is updated and user is redirected back to the default Home View.
 
-**D (Delete)** - By clicking the "❌" button on any of the skill pills, A JavaScript '()confirm' function gets triggered **(Nielsen Heuristic 5 - Error Prevention)**. If approved, an 'HTTP POST /api/admin/skills/deletee' request gets sent, removing the skill record from the dataset and returning back to default Home View.
+**D (Delete)** - By clicking the "❌" button on any of the skill pills, A JavaScript `()confirm` function gets triggered **(Nielsen Heuristic 5 - Error Prevention)**. If approved, an `HTTP POST /api/admin/skills/delete` request gets sent, removing the skill record from the dataset and returning back to default Home View.
 
 ### Biography wireflow diagram
 
@@ -41,7 +41,7 @@ By clicking the "Edit Bio" button, an input section appears and URL string query
 
 **Fetch all biography and skills data**
 
-Endpoint: GET /api/biography-data
+Endpoint: `GET /api/biography-data`
 
 Content-Type: application/json
 
@@ -61,11 +61,11 @@ Sample Response Payload Structure (Success):
 ```
 **Update biography**
 
-Endpoint: POST /api/admin/update-bio
+Endpoint: `POST /api/admin/update-bio`
 
 Data Transport Method: FormData Object Payload
 
-Authorization: ($_SESSION['role'] === 'admin')
+Authorization: `($_SESSION['role'] === 'admin')`
 
 Expected Parameters:
 
@@ -79,11 +79,11 @@ Server Response Payload:
 ```
 **Create new skill pill**
 
-Endpoint: POST /api/admin/skills/create
+Endpoint: `POST /api/admin/skills/create`
 
 Data Transport Method: FormData Object Payload
 
-Authorization: ($_SESSION['role'] === 'admin')
+Authorization: `($_SESSION['role'] === 'admin')`
 
 Expected Parameters:
 
@@ -97,11 +97,11 @@ Server Response Payload (Success):
 ```
 **Edit a skill pill**
 
-Endpoint: POST /api/admin/skills/update
+Endpoint: `POST /api/admin/skills/update`
 
 Data Transport Method: FormData Object Payload
 
-Authorization: ($_SESSION['role'] === 'admin')
+Authorization: `($_SESSION['role'] === 'admin')`
 
 Expected Parameters:
 
@@ -117,11 +117,11 @@ Server Response Payload:
 ```
 **Delete a skill pill**
 
-Endpoint: POST /api/admin/skills/delete
+Endpoint: `POST /api/admin/skills/delete`
 
 Data Transport Method: FormData Object Payload
 
-Authorization: ($_SESSION['role'] === 'admin')
+Authorization: `($_SESSION['role'] === 'admin')`
 
 Expected Parameters:
 
